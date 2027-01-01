@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.env
+.DS_Store
+node_modules
+.env
+score.json
+src/.env
+src/score.json
+src/config.json
