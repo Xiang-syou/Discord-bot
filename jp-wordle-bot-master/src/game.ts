@@ -18,12 +18,12 @@ import { Messages, RevealReason } from "./messages";
 import { Basic as Renderer } from "./renderer";
 import { SettingsDb } from "./settings_db";
 import { StatsTracker } from "./stats_tracker";
-import {updateScoreBoardScore} from "../discord-wordle-bot-main/index"
 import { client } from "./bot";
-import {generateScoreBoardEmbed} from "../discord-wordle-bot-main/index"
+import {generateScoreBoardEmbed,updateScoreBoardScore} from "../discord-wordle-bot-main/index"
 import { channel } from "diagnostics_channel";
 import { json } from "stream/consumers";
 import fs from "fs"
+
 
 ///////閒置時間/////// used with msec. ---> 暫時設大 before set result option 
 const MAX_INACTIVE_TIME = 120000;
@@ -499,12 +499,7 @@ export class Game {
     }
 
     join(player: Snowflake): void {
-        const fs = require('fs');
-        const rawData = fs.readFileSync(this.scorepath, 'utf8');
-        const jsonData = JSON.parse(rawData);
-        jsonData[player]=[0,0];
-        fs.writeFileSync(this.scorepath, JSON.stringify(jsonData), 'utf8');
-        
+        updateScoreBoardScore(player,0,false)
         if (this.players.indexOf(player) < 0) {    
             console.log("有存到",player)
             this.players.push(player);
